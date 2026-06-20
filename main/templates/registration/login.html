@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
+}
+.container {
+    background: rgba(255,255,255,0.04); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.06); border-radius: 24px;
+    padding: 40px; width: 100%; max-width: 400px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+h1 { color: #e0e1dd; font-size: 2rem; text-align: center; margin-bottom: 25px; }
+
+/* Стили для формы */
+form { display: flex; flex-direction: column; gap: 15px; }
+form p { margin: 0; }
+form label {
+    display: block; color: #e0e1dd; font-size: 0.9rem;
+    margin-bottom: 5px; font-weight: 500;
+}
+form input {
+    width: 100%; padding: 14px 18px;
+    border: 2px solid rgba(255,255,255,0.08); border-radius: 14px;
+    background: rgba(255,255,255,0.04); color: #e0e1dd; font-size: 0.95rem;
+    outline: none; transition: all 0.3s ease;
+}
+form input:focus { border-color: #4cc9f0; box-shadow: 0 0 20px rgba(76,201,240,0.2); }
+form input::placeholder { color: rgba(224,225,221,0.3); }
+
+/* Подсказки (helptext) */
+.helptext {
+    display: block; color: rgba(224,225,221,0.4); font-size: 0.75rem;
+    margin-top: 4px; line-height: 1.4;
+}
+.helptext ul { padding-left: 15px; margin-top: 3px; }
+.helptext li { color: rgba(224,225,221,0.4); font-size: 0.75rem; }
+
+/* Ошибки */
+.errorlist { color: #e94560; font-size: 0.85rem; list-style: none; margin-bottom: 5px; }
+.errorlist li { color: #e94560; }
+
+.btn {
+    padding: 14px 22px; border: none; border-radius: 14px;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: all 0.3s ease; color: #0d1b2a; background: #4cc9f0;
+    margin-top: 5px;
+}
+.btn:hover { background: #00b4d8; transform: translateY(-2px); }
+.link { color: rgba(224,225,221,0.5); font-size: 0.9rem; text-align: center; margin-top: 15px; }
+.link a { color: #4cc9f0; text-decoration: none; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🔑 Вход</h1>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Войти</button>
+    </form>
+    <p class="link">
+      Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a>
+    </p>
+  </div>
+</body>
+
+</html>

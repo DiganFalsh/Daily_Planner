@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выбор года</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .user-info {
+      color: #e0e1dd;
+      font-size: 0.9rem;
+    }
+
+    .user-info span {
+      color: #4cc9f0;
+      font-weight: 600;
+    }
+
+    .btn-logout {
+      background: none;
+      border: 1px solid rgba(233, 69, 96, 0.3);
+      color: #e94560;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background: rgba(233, 69, 96, 0.1);
+    }
+
+    h1 {
+      color: #e0e1dd;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .year-scroll {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .year-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .year-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+    }
+
+    .year-scroll::-webkit-scrollbar-thumb {
+      background: #4cc9f0;
+      border-radius: 3px;
+    }
+
+    .year-card {
+      flex: 0 0 120px;
+      scroll-snap-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 25px 15px;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .year-card:hover {
+      background: rgba(76, 201, 240, 0.08);
+      border-color: rgba(76, 201, 240, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .year-number {
+      color: #4cc9f0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .year-subtitle {
+      color: rgba(224, 225, 221, 0.35);
+      font-size: 0.75rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="user-bar">
+      <span class="user-info">👤 <span>{{ user.username }}</span></span>
+      <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout">Выйти</button>
+      </form>
+    </div>
+    <h1>📅 Выбери год</h1>
+    <div class="year-scroll">
+      {% for year in years %}
+      <a href="{% url 'month_list' year %}" class="year-card">
+        <div class="year-number">{{ year }}</div>
+        <div class="year-subtitle">год</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+
+</html>

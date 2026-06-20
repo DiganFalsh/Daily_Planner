@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выбор месяца</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    h1 {
+      color: #e0e1dd;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .year-badge {
+      display: inline-block;
+      background: rgba(76, 201, 240, 0.15);
+      color: #4cc9f0;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .month-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 22px 10px;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .month-card:hover {
+      background: rgba(76, 201, 240, 0.08);
+      border-color: rgba(76, 201, 240, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .month-name {
+      color: #e0e1dd;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .month-num {
+      color: rgba(224, 225, 221, 0.3);
+      font-size: 0.75rem;
+      margin-top: 4px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: rgba(224, 225, 221, 0.4);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #4cc9f0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>📆 {{ year }}</h1>
+    <span class="year-badge">год</span>
+    <div class="month-grid">
+      {% for num, name in months %}
+      <a href="{% url 'day_calendar' year num %}" class="month-card">
+        <div class="month-name">{{ name }}</div>
+        <div class="month-num">{{ num }}</div>
+      </a>
+      {% endfor %}
+    </div>
+    <a href="{% url 'year_list' %}" class="back-link">← Назад к выбору года</a>
+  </div>
+</body>
+
+</html>

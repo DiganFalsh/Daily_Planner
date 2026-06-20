@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ month_name }} {{ year }}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    h1 {
+      color: #e0e1dd;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .weekday {
+      color: rgba(224, 225, 221, 0.4);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 8px 0;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      color: #e0e1dd;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .day-cell:hover {
+      background: rgba(76, 201, 240, 0.2);
+    }
+
+    .day-cell.other-month {
+      color: rgba(224, 225, 221, 0.15);
+      pointer-events: none;
+    }
+
+    .day-cell.weekend {
+      color: #e94560;
+    }
+
+    .day-cell.today {
+      background: rgba(76, 201, 240, 0.2);
+      border: 1px solid #4cc9f0;
+      font-weight: 700;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: rgba(224, 225, 221, 0.4);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #4cc9f0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>{{ month_name }} {{ year }}</h1>
+    <div class="weekdays">
+      <span class="weekday">Пн</span><span class="weekday">Вт</span><span class="weekday">Ср</span>
+      <span class="weekday">Чт</span><span class="weekday">Пт</span><span class="weekday weekend">Сб</span><span
+        class="weekday weekend">Вс</span>
+    </div>
+    <div class="days-grid">
+      {% for week in days %}
+      {% for day in week %}
+      {% if day.month == month %}
+      <a href="{% url 'task_list' year month day.day %}" class="day-cell
+                            {% if day.weekday >= 5 %}weekend{% endif %}
+                            {% if day == today %}today{% endif %}
+                        ">{{ day.day }}</a>
+      {% else %}
+      <span class="day-cell other-month">{{ day.day }}</span>
+      {% endif %}
+      {% endfor %}
+      {% endfor %}
+    </div>
+    <a href="{% url 'month_list' year %}" class="back-link">← Назад к месяцам</a>
+  </div>
+</body>
+
+</html>
